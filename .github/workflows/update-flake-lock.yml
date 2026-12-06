@@ -24,4 +24,3 @@ jobs:
           pr-title: "Update flake.lock"
           pr-labels: |
             automated
-            automerge
