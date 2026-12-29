@@ -304,9 +304,10 @@
     # Génération des certificats de sécurités pour le nom de domaine
     security.acme = {
       acceptTerms = true;
-      defaults.email = "julienm99@tutamail.com";
 
-      certs."${domain_name}" = {
+      defaults = {
+        email = "julienm99@tutamail.com";
+
         dnsProvider = "duckdns";
         webroot = null;
         environmentFile = config.sops.secrets.duckdns_credentials.path;
