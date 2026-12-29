@@ -332,6 +332,9 @@
           forceSSL = true;
           enableACME = true;
 
+          # Disable HTTP-01 challenge
+          acmeRoot = null;
+
           locations."/".return = "403";
         };
 
@@ -339,6 +342,9 @@
         "${vaultwarden_domain_name}" = {
           forceSSL = true;
           enableACME = true;
+
+          # Disable HTTP-01 challenge
+          acmeRoot = null;
 
           locations."/" = {
             # In 1.37, Vaultwarden still only listen on IPv4 connections
@@ -353,6 +359,9 @@
           forceSSL = true;
           enableACME = true;
 
+          # Disable HTTP-01 challenge
+          acmeRoot = null;
+
           locations."/" = {
             proxyPass = "http://localhost:${gitea_port}";
             extraConfig = "client_max_body_size 0;";
@@ -362,6 +371,9 @@
         "${flatpak_repo_domain_name}" = {
           forceSSL = true;
           enableACME = true;
+
+          # Disable HTTP-01 challenge
+          acmeRoot = null;
 
           locations."/".root = flatpak_repo_directory;
         };
