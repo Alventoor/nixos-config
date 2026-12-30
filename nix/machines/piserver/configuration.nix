@@ -44,7 +44,7 @@
     # Configuration des secrets
     sops = {
       defaultSopsFile = ./secrets.yaml;
-      age.sshKeyPaths = [ "${config.system.persistentDirectory}/etc/ssh/ssh_host_ed25519_key" ];
+      age.keyFile = "/var/lib/sops-nix/keys.txt";
 
       secrets.duckdns_credentials = {};
       secrets.vaultwarden_env = {};
