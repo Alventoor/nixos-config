@@ -23,7 +23,7 @@ in {
 
   sops = {
     defaultSopsFile = ./secrets.yaml;
-    age.sshKeyPaths = [ "${config.system.persistentDirectory}/etc/ssh/ssh_host_ed25519_key" ];
+    age.keyFile = "/var/lib/sops-nix/keys.txt";
 
     secrets.alventoor_password = {
       neededForUsers = true;
