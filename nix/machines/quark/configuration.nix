@@ -94,11 +94,7 @@ in {
     fstrim.enable = true;
     journald.storage = "volatile";
 
-    displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-    };
-
+    displayManager.plasma-login-manager.enable = true;
     desktopManager.plasma6.enable = true;
 
     minecraft-server = {
