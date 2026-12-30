@@ -14,7 +14,7 @@
 
     unbound_roothints = "${config.system.persistentDirectory}/etc/unbound/root.hints";
 
-    domain_name = "jl-mc.duckdns.org";
+    domain_name = "greenystuff.fr";
 
     gitea_port = "3000";
     gitea_domain_name = "gitea.${domain_name}";
@@ -46,7 +46,7 @@
       defaultSopsFile = ./secrets.yaml;
       age.keyFile = "/var/lib/sops-nix/keys.txt";
 
-      secrets.duckdns_credentials = {};
+      secrets.ovh_credentials = {};
       secrets.vaultwarden_env = {};
       secrets.alventoor_password.neededForUsers = true;
     };
@@ -308,9 +308,9 @@
       defaults = {
         email = "julienm99@tutamail.com";
 
-        dnsProvider = "duckdns";
+        dnsProvider = "ovh";
         webroot = null;
-        environmentFile = config.sops.secrets.duckdns_credentials.path;
+        environmentFile = config.sops.secrets.ovh_credentials.path;
       };
     };
 
